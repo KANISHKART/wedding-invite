@@ -99,7 +99,7 @@ window.Wedding.config = {
     together: "Together with our families"
   },
   music: {
-    src: "assets/audio/sita-kalyanam.mp3",
+    src: "assets/audio/music.mp3",
     volume: 0.72,
     loop: true
   }
