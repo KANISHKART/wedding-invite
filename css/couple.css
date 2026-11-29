@@ -3,13 +3,13 @@
    Client-built "Template 2", dropped in between Date and Events. Swipe / arrows move the polaroids.
    - Background -> --ch-bg      - Photo width -> --slide-w      - Photos + captions -> PHOTOS in js/sections/couple.js */
 .ch{
-  --ch-bg:#f7d8c8; --card:#fffdf8; --tape:rgba(214,196,160,.8); --gold:#c99a52; --ink:#3d3a36;
+  --ch-bg:#fbeccd; --card:#fffdf8; --tape:rgba(214,196,160,.8); --gold:#b48227; --ink:#2a1c10;
   --slide-w:min(calc(var(--W)*.66),300px);
-  position:relative;padding:44px 0 56px;overflow:hidden;font-family:var(--font-serif);
+  position:relative;padding:48px 0 56px;overflow:hidden;font-family:var(--font-serif);
   background:
-    radial-gradient(70% 38% at 50% 58%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 100%),   /* soft light behind the photo */
-    linear-gradient(180deg,rgba(251,236,205,0) 82%,#fbeccd 100%),                              /* melts into the Events cream at the bottom */
-    url("../assets/couple/sky.webp") center/cover no-repeat #f7d8c8}                           /* same peach cloud sky as the invite section */
+    radial-gradient(82% 48% at 50% 52%,rgba(255,250,235,.85) 0%,rgba(255,250,235,0) 72%),
+    radial-gradient(90% 55% at 50% 0%,rgba(243,230,196,.75) 0%,rgba(251,236,205,0) 68%),
+    linear-gradient(180deg,#f6ebd0 0%,#fbeccd 55%,#fbeccd 100%)}
 .ch *{box-sizing:border-box}
 
 /* ---------- soft backdrop: faint petals ---------- */
@@ -24,8 +24,8 @@
 
 /* ---------- title ---------- */
 .ch__head{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}
-.ch__kicker{font-weight:600;font-size:calc(var(--W)*.026);letter-spacing:.34em;text-transform:uppercase;color:#8a6a3a;padding-left:.34em}
-.ch__heading{margin:calc(var(--W)*.018) 0 0;font-style:italic;font-weight:500;font-size:calc(var(--W)*.082);line-height:1.1;letter-spacing:.005em;color:#5e1015;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.ch__kicker{font-weight:600;font-size:calc(var(--W)*.026);letter-spacing:.34em;text-transform:uppercase;color:#a97a1c;padding-left:.34em}
+.ch__heading{margin:calc(var(--W)*.018) 0 0;font-style:italic;font-weight:500;font-size:calc(var(--W)*.082);line-height:1.1;letter-spacing:.005em;color:#14377a;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.7)}
 .ch__orn{display:block;width:calc(var(--W)*.5);height:auto;margin-top:calc(var(--W)*.03)}
 
 /* ---------- slider track ---------- */

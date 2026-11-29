@@ -11,30 +11,30 @@
 .invite p,.invite h2{margin:0;position:absolute;left:0;right:0;font-weight:400}
 .invite .firm,.invite .soft{display:block}
 
-/* Side Tamil Blessings inside Top of Arch */
+/* Side English Blessings clearly visible inside Top of Arch */
 .invite .invite__side-mantra{
-  position:absolute;top:24.8%;width:22%;left:auto;right:auto;
+  position:absolute;top:25.8%;width:22.5%;left:auto;right:auto;
   transform:translateY(-50%);
-  font-family:"Noto Serif Tamil","Latha",var(--font-serif);
-  font-size:calc(var(--W)*.0145);line-height:1.28;font-weight:600;color:var(--pink);
+  font-family:var(--font-serif);
+  font-size:calc(var(--W)*.0185);line-height:1.25;font-weight:600;color:var(--pink);
+  letter-spacing:.01em;
 }
-.invite .invite__side-mantra--l{left:20.8%;text-align:center}
-.invite .invite__side-mantra--r{right:20.8%;text-align:center}
+.invite .invite__side-mantra--l{left:20.2%;text-align:center}
+.invite .invite__side-mantra--r{right:20.2%;text-align:center}
 
-/* Lord Venkatachalapathy Medallion + Tamil Mantra */
+/* Lord Venkatachalapathy Medallion */
 .invite .invite__deity{
-  position:absolute;width:calc(var(--W)*.104);height:calc(var(--W)*.122);
-  left:50%;top:22.4%;margin:calc(var(--W)*-.061) 0 0 calc(var(--W)*-.052);
+  position:absolute;width:calc(var(--W)*.106);height:calc(var(--W)*.124);
+  left:50%;top:23.0%;margin:calc(var(--W)*-.062) 0 0 calc(var(--W)*-.053);
   border-radius:50% 50% 42% 42%;overflow:hidden;
   border:calc(var(--W)*.0045) solid #d3a43f;
   box-shadow:0 0 0 1.5px rgba(169,122,28,.45), 0 calc(var(--W)*.01) calc(var(--W)*.024) rgba(90,50,10,.25);
   background:#5a0f14;
 }
 .invite .invite__deity img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block}
-.invite__mantra{--fs:calc(var(--W)*.019);top:calc(28.6% - var(--fs)*.6);font-size:var(--fs);line-height:1.25;color:var(--pink);font-weight:600;letter-spacing:.03em;font-family:"Noto Serif Tamil","Latha",var(--font-serif)}
 
-/* "With the blessings of the Almighty & our beloved parents..." */
-.invite__blessing{--fs:calc(var(--W)*.023);--lh:calc(var(--W)*.0325);top:calc(33.1% - var(--lh));padding:0 calc(var(--W)*.16);font-size:var(--fs);line-height:var(--lh);color:var(--grey);font-weight:500;letter-spacing:.01em}
+/* "With the blessings of God and our beloved parents..." */
+.invite__blessing{--fs:calc(var(--W)*.023);--lh:calc(var(--W)*.033);top:calc(32.8% - var(--lh));padding:0 calc(var(--W)*.16);font-size:var(--fs);line-height:var(--lh);color:var(--grey);font-weight:500;letter-spacing:.01em}
 
 /* Invite (crisp Great Vibes royal-blue calligraphy) */
 .invite .invite__script{position:absolute;left:0;right:0;top:38.8%;transform:translateY(-50%);font-family:"Great Vibes",var(--font-serif);font-size:calc(var(--W)*.115);line-height:1.1;font-weight:400;

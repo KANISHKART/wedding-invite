@@ -101,7 +101,6 @@ window.Wedding.config = {
     together: "Together with our families"
   },
   music: {
-    introSrc: "assets/audio/lord-perumal-intro.mp3",
     src: "assets/audio/music.mp3",
     volume: 0.72,
     loop: true
