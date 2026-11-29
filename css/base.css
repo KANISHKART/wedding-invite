@@ -1,0 +1,27 @@
+/* ===== BASE (shared by every section) ===== */
+:root{
+  /* Stage width: full width on phones, a 9:16 phone-sized column on desktop */
+  --W: min(100vw, 56.25vh);
+  --W: min(100vw, 56.25svh);
+  --H: 100vh;
+  --H: 100svh;
+
+  --font-display: "Marcellus", "Optima", "Cormorant Garamond", Georgia, serif;
+  --sky: #0a6fe0;
+  --font-serif: "Lora", "Cambria", Georgia, serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:#071a30}
+body{margin:0;min-height:100vh;background:#071a30;color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:none;user-select:none;-webkit-user-drag:none}
+.site{width:var(--W);margin:0 auto;position:relative;background:var(--sky);overflow-x:clip}
+
+@font-face{font-family:"Lora";src:url("../assets/fonts/Lora-Variable.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+
+/* Optional: drop your exact font file into assets/fonts/ and uncomment
+@font-face{font-family:"WeddingDisplay";src:url("../assets/fonts/display.woff2") format("woff2");font-display:swap}
+then put "WeddingDisplay" first in --font-display above. */
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important}
+}

@@ -1,0 +1,66 @@
+@font-face{font-family:"Lora";src:url("../assets/fonts/Lora-Italic-Variable.ttf") format("truetype");font-weight:400 700;font-style:italic;font-display:swap}
+/* ===== SECTION 5 : COUPLE HIGHLIGHTS (polaroid slider) =====
+   Client-built "Template 2", dropped in between Date and Events. Swipe / arrows move the polaroids.
+   - Background -> --ch-bg      - Photo width -> --slide-w      - Photos + captions -> PHOTOS in js/sections/couple.js */
+.ch{
+  --ch-bg:#f7d8c8; --card:#fffdf8; --tape:rgba(214,196,160,.8); --gold:#c99a52; --ink:#3d3a36;
+  --slide-w:min(calc(var(--W)*.66),300px);
+  position:relative;padding:44px 0 56px;overflow:hidden;font-family:var(--font-serif);
+  background:
+    radial-gradient(70% 38% at 50% 58%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 100%),   /* soft light behind the photo */
+    linear-gradient(180deg,rgba(251,236,205,0) 82%,#fbeccd 100%),                              /* melts into the Events cream at the bottom */
+    url("../assets/couple/sky.webp") center/cover no-repeat #f7d8c8}                           /* same peach cloud sky as the invite section */
+.ch *{box-sizing:border-box}
+
+/* ---------- soft backdrop: faint petals ---------- */
+.ch__bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ch__petal{position:absolute;height:auto;opacity:.38;filter:blur(1.2px);animation:ch-drift 16s ease-in-out infinite alternate}
+.ch__petal--1{left:-3%;top:14%;width:20%;--r:-25deg}
+.ch__petal--2{right:-4%;top:30%;width:24%;--r:35deg;animation-duration:19s;animation-delay:-4s}
+.ch__petal--3{left:6%;bottom:9%;width:17%;--r:15deg;animation-duration:21s;animation-delay:-9s}
+.ch__petal--4{right:8%;bottom:6%;width:19%;--r:-40deg;animation-duration:17s;animation-delay:-2s}
+.ch__petal--5{left:62%;top:5%;width:13%;--r:50deg;opacity:.3;animation-duration:23s;animation-delay:-12s}
+@keyframes ch-drift{0%{transform:translate(0,0) rotate(var(--r))}100%{transform:translate(14px,22px) rotate(calc(var(--r) + 18deg))}}
+
+/* ---------- title ---------- */
+.ch__head{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px}
+.ch__kicker{font-weight:600;font-size:calc(var(--W)*.026);letter-spacing:.34em;text-transform:uppercase;color:#8a6a3a;padding-left:.34em}
+.ch__heading{margin:calc(var(--W)*.018) 0 0;font-style:italic;font-weight:500;font-size:calc(var(--W)*.082);line-height:1.1;letter-spacing:.005em;color:#5e1015;white-space:nowrap;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.ch__orn{display:block;width:calc(var(--W)*.5);height:auto;margin-top:calc(var(--W)*.03)}
+
+/* ---------- slider track ---------- */
+.ch__track{position:relative;z-index:1;list-style:none;margin:0;display:flex;gap:12px;overflow-x:auto;
+  padding:34px calc((100% - var(--slide-w)) / 2) 36px;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ch__track::-webkit-scrollbar{display:none}
+.ch__slide{flex:0 0 var(--slide-w);scroll-snap-align:center;scroll-snap-stop:always}
+
+/* ---------- polaroid frame ---------- */
+.ch__polaroid{position:relative;margin:0;background:var(--card);padding:12px 12px 0;border-radius:4px;
+  box-shadow:0 14px 34px rgba(120,90,60,.2),0 2px 6px rgba(120,90,60,.12);
+  transform:scale(.95) rotate(var(--tilt,0deg));opacity:.95;transition:transform .45s ease,opacity .45s ease}
+.ch__slide:nth-child(odd){--tilt:-1.6deg}
+.ch__slide:nth-child(even){--tilt:1.6deg}
+.ch__slide.active .ch__polaroid{transform:scale(1) rotate(0deg);opacity:1}
+.ch__polaroid::before{content:"";position:absolute;top:-15px;left:50%;width:96px;height:30px;transform:translateX(-50%) rotate(-2deg);
+  background:var(--tape);box-shadow:0 1px 3px rgba(0,0,0,.08)}      /* washi tape */
+.ch__polaroid img{display:block;width:100%;max-width:100%;aspect-ratio:4/5;object-fit:cover;background:#eadfd4}
+.ch__polaroid img.is-contain{object-fit:contain;background:#f8f2e8}
+.ch__polaroid figcaption{height:64px;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink)}
+.ch__num{font-size:12px;font-weight:500;letter-spacing:.08em;color:var(--gold)}
+.ch__title{font-family:var(--font-serif);font-size:20px;font-weight:600}
+
+/* ---------- arrows (desktop only) ---------- */
+.ch__nav{display:none}
+@media (min-width:768px){
+  .ch__nav{display:grid;place-items:center;position:absolute;top:50%;z-index:2;width:46px;height:46px;margin:0;padding:0;
+    transform:translateY(-50%);border:1px solid var(--gold);border-radius:50%;background:var(--card);color:var(--gold);
+    font-size:28px;line-height:1;cursor:pointer;font-family:inherit}
+  .ch__nav--prev{left:max(8px,calc(50% - 250px))}
+  .ch__nav--next{right:max(8px,calc(50% - 250px))}
+  .ch__nav:hover{background:var(--gold);color:#fff}
+}
+.ch__nav:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ch__empty{margin:auto;padding:40px 20px;text-align:center;color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){.ch__petal{animation:none}.ch__track{scroll-behavior:auto}.ch__polaroid{transition:none}}

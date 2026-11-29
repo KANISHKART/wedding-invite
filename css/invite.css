@@ -1,0 +1,69 @@
+/* ===== SECTION 2 : DETAIL INVITE =====
+   Canvas is a fixed box (294:509, same as the reference screenshot) (width = --W). Every item is placed by its vertical centre (% of canvas height)
+   so it stays balanced inside the painted temple arch on every screen. */
+.invite{
+  --paper:#f1ece1; --grey:#5f584e; --ink:#2c241b; --blue:#1f64b5; --gold:#a67214; --pink:#a82c74;
+  position:relative;z-index:2;width:100%;height:calc(var(--W)*1.7313);
+  margin-top:calc(var(--W)*-.03);
+  overflow:hidden;background:var(--paper);font-family:var(--font-serif);text-align:center}
+.invite__frame{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+
+.invite p,.invite h2{margin:0;position:absolute;left:0;right:0;font-weight:400}
+.invite .firm,.invite .soft{display:block}
+
+/* Side Tamil Blessings inside Top of Arch */
+.invite .invite__side-mantra{
+  position:absolute;top:24.8%;width:22%;left:auto;right:auto;
+  transform:translateY(-50%);
+  font-family:"Noto Serif Tamil","Latha",var(--font-serif);
+  font-size:calc(var(--W)*.0145);line-height:1.28;font-weight:600;color:var(--pink);
+}
+.invite .invite__side-mantra--l{left:20.8%;text-align:center}
+.invite .invite__side-mantra--r{right:20.8%;text-align:center}
+
+/* Lord Venkatachalapathy Medallion + Tamil Mantra */
+.invite .invite__deity{
+  position:absolute;width:calc(var(--W)*.104);height:calc(var(--W)*.122);
+  left:50%;top:22.4%;margin:calc(var(--W)*-.061) 0 0 calc(var(--W)*-.052);
+  border-radius:50% 50% 42% 42%;overflow:hidden;
+  border:calc(var(--W)*.0045) solid #d3a43f;
+  box-shadow:0 0 0 1.5px rgba(169,122,28,.45), 0 calc(var(--W)*.01) calc(var(--W)*.024) rgba(90,50,10,.25);
+  background:#5a0f14;
+}
+.invite .invite__deity img{width:100%;height:100%;object-fit:cover;object-position:50% 24%;display:block}
+.invite__mantra{--fs:calc(var(--W)*.019);top:calc(28.6% - var(--fs)*.6);font-size:var(--fs);line-height:1.25;color:var(--pink);font-weight:600;letter-spacing:.03em;font-family:"Noto Serif Tamil","Latha",var(--font-serif)}
+
+/* "With the blessings of the Almighty & our beloved parents..." */
+.invite__blessing{--fs:calc(var(--W)*.023);--lh:calc(var(--W)*.0325);top:calc(33.1% - var(--lh));padding:0 calc(var(--W)*.16);font-size:var(--fs);line-height:var(--lh);color:var(--grey);font-weight:500;letter-spacing:.01em}
+
+/* Invite (crisp Great Vibes royal-blue calligraphy) */
+.invite .invite__script{position:absolute;left:0;right:0;top:38.8%;transform:translateY(-50%);font-family:"Great Vibes",var(--font-serif);font-size:calc(var(--W)*.115);line-height:1.1;font-weight:400;
+  background:linear-gradient(180deg,#2d7dd2 0%,#14377a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+/* groom's family lines */
+.invite__elders{--fs:calc(var(--W)*.023);--lh:calc(var(--W)*.033);top:calc(46.8% - var(--lh));padding:0 calc(var(--W)*.165);font-size:var(--fs);line-height:var(--lh);letter-spacing:.01em}
+.invite .soft{color:var(--grey)}
+.invite .firm{color:var(--ink);font-weight:600;margin-bottom:calc(var(--W)*.006)}
+
+/* Names */
+.invite__name,.invite__amp{font-family:var(--font-display)}
+.invite__name{--fs:calc(var(--W)*.052);display:flex;justify-content:center;top:calc(56.8% - var(--fs)*.5);font-size:var(--fs);line-height:1.05;text-transform:uppercase;letter-spacing:.025em;font-weight:600;color:var(--gold)}
+.invite__name > span{display:inline-block;transform-origin:50% 50%;white-space:nowrap;
+  background:linear-gradient(180deg,#c9942a 0%,#9e6a0e 65%,#7c4f06 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,248,224,.85))}
+.invite__name--bride{top:calc(66.2% - var(--fs)*.5)}
+.invite__amp{--fs:calc(var(--W)*.036);top:calc(61.5% - var(--fs)*.5);font-size:var(--fs);line-height:1;color:var(--blue);font-weight:600}
+
+/* bride's family lines */
+.invite__bride{--fs:calc(var(--W)*.023);--lh:calc(var(--W)*.033);top:calc(74.5% - var(--lh));padding:0 calc(var(--W)*.165);font-size:var(--fs);line-height:var(--lh)}
+
+.invite__events{--fs:calc(var(--W)*.027);top:calc(82.8% - var(--fs)*.6);font-size:var(--fs);line-height:1.2;color:var(--blue);font-weight:700;letter-spacing:.015em}
+
+/* ---------- reveal (only when JS is on; content is visible without it) ---------- */
+.js .invite:not(.is-in) [data-reveal],.js .invite:not(.is-in) .invite__script{opacity:0}
+.js .invite:not(.is-in) [data-reveal]:not(.invite__deity):not(.invite__side-mantra){transform:translateY(.7em)}
+.js .invite:not(.is-in) .invite__deity{transform:scale(.85)}
+.js .invite:not(.is-in) .invite__script{clip-path:inset(0 100% 0 0)}
+.invite.is-in [data-reveal]{transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*.14s)}
+.invite.is-in .invite__script{transition:clip-path 1.4s .45s cubic-bezier(.4,.1,.2,1),opacity .3s .45s;clip-path:inset(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.js .invite:not(.is-in) [data-reveal],.js .invite:not(.is-in) .invite__script{opacity:1;transform:none;clip-path:none}}

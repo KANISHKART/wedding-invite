@@ -1,0 +1,134 @@
+/* ===== SECTION 4 : EVENTS / FUNCTIONS =====
+   Cream paper "doorway": garland + temple pillars are pinned (sticky) while the schedule scrolls behind them.
+   A glowing lotus rides the centre line, synced to scroll. It tucks behind each event ring, and the ring glows.
+   --u = 1 reference pixel (the client's 941px-wide reference screenshots). Every size is in u, so it scales with the stage. */
+.events{
+  --u:calc(var(--W)/941);
+  --gold:#a97a1c; --gold-hi:#d0a13f; --gold-lo:#8c5c10; --line:#c19a3e; --ink:#2a1c10;
+  position:relative;z-index:1;width:100%;overflow-x:clip;text-align:center;color:var(--gold);
+  font-family:var(--font-serif);
+  background:
+    radial-gradient(90% 55% at 50% 30%,#fff7e3 0%,rgba(255,247,227,0) 70%),
+    radial-gradient(90% 55% at 50% 80%,#fff5de 0%,rgba(255,245,222,0) 70%),
+    #fbeccd}
+.events *{box-sizing:border-box}
+
+/* --- pinned frame --- */
+.events__frame{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:-100vh;margin-bottom:-100lvh;z-index:4;pointer-events:none;overflow:hidden}
+.events__pillar{position:absolute;top:0;height:100%;width:calc(var(--W)*.122);max-width:none}   /* slim full-height pillar art (assets/events/pillar-l/r.webp) - stretches with the frame */
+.events__pillar--l{left:0}
+.events__pillar--r{right:0}
+.events__garland{position:absolute;left:calc(var(--u)*55);top:0;width:calc(var(--u)*831);height:auto;max-width:none;
+  filter:drop-shadow(0 calc(var(--u)*5) calc(var(--u)*6) rgba(120,80,10,.22))}
+
+/* --- body --- */
+.events__body{position:relative;z-index:1}
+.ev-head{position:relative;height:calc(var(--u)*545)}
+.ev-gap{position:relative;height:calc(var(--u)*275)}
+.ev-tail{height:calc(var(--u)*70)}   /* short: the Venue section follows straight away under the same pinned frame */
+.ev-head > *,.ev-gap > *{position:absolute}
+
+.ev-script{left:50%;height:auto;max-width:none;transform:translateX(-50%)}
+.ev-script--title{top:calc(var(--u)*197);width:calc(var(--u)*625)}
+.ev-script--day1{width:calc(var(--u)*216)}
+.ev-script--day2{width:calc(var(--u)*229)}
+.ev-scripttext{left:0;right:0;font-family:"Great Vibes",var(--font-serif);font-style:normal;font-size:calc(var(--u)*86);line-height:1;color:#1d5fb0;font-weight:400;margin-top:calc(var(--u)*-10)}
+
+/* ornamental divider: ◆——lotus——◆ */
+.ev-div{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:calc(var(--u)*10);height:calc(var(--u)*70)}
+.ev-div > i{flex:1;height:calc(var(--u)*2);background:linear-gradient(90deg,rgba(193,154,62,0),var(--line) 35%,var(--line))}
+.ev-div > i:last-of-type{transform:scaleX(-1)}
+.ev-div > b{flex:none;width:calc(var(--u)*10);height:calc(var(--u)*10);background:var(--line);transform:rotate(45deg)}
+.ev-div > img{flex:none;height:auto;max-width:none;filter:drop-shadow(0 calc(var(--u)*2) calc(var(--u)*3) rgba(180,60,80,.28))}
+.ev-div--title{top:calc(var(--u)*345);width:calc(var(--u)*604)}
+.ev-div--title > img{width:calc(var(--u)*95)}
+.ev-div--mid{top:calc(var(--u)*85);width:calc(var(--u)*515)}
+.ev-div--mid > img,.ev-close > .ev-div > img{width:calc(var(--u)*66)}
+
+/* "Friday, 12th February 2027" with outline lotuses */
+.ev-date{left:0;right:0;height:calc(var(--u)*48);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*32)}
+.ev-date svg{flex:none;width:calc(var(--u)*56);height:calc(var(--u)*42);overflow:visible}
+.ev-date .fit{font-size:calc(var(--u)*34);font-weight:700;letter-spacing:.012em;color:var(--gold)}
+.ev-date--r svg{transform:scaleX(1)}
+
+/* fit-to-width text (js/sections/events.js scales it down only if it would overflow) */
+.fit{display:inline-block;white-space:nowrap;transform-origin:50% 50%}
+.ev__tag.fit,.ev__venue.fit,.ev__name.fit{transform-origin:0 50%}
+
+/* --- a day's timeline --- */
+.ev-track{position:relative;height:calc(var(--u)*var(--th))}
+.ev-line,.ev-line__lit{position:absolute;left:50%;top:0;pointer-events:none}
+.ev-line{bottom:0;width:calc(var(--u)*2.6);margin-left:calc(var(--u)*-1.3);background:linear-gradient(180deg,#d7b25a,var(--line) 12%,var(--line) 88%,#d7b25a);border-radius:2px}
+.ev-line__lit{height:0;width:calc(var(--u)*5);margin-left:calc(var(--u)*-2.5);border-radius:calc(var(--u)*3);
+  background:linear-gradient(180deg,rgba(255,110,40,.0) 0,#ff7a2a 7%,#ffa032 72%,#ff4a1c 100%);
+  box-shadow:0 0 calc(var(--u)*9) rgba(255,110,40,.55),0 0 calc(var(--u)*20) rgba(255,160,60,.35)}
+.ev-track--start .ev-line::before,.ev-track--day2 .ev-line::before,.ev-track--mid .ev-line::after{content:"";position:absolute;left:50%;width:calc(var(--u)*13);height:calc(var(--u)*13);margin-left:calc(var(--u)*-6.5);border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f6dc8a,#b8872a 70%)}
+.ev-track--start .ev-line::before,.ev-track--day2 .ev-line::before{top:calc(var(--u)*-6)}
+.ev-track--mid .ev-line::after{bottom:calc(var(--u)*-6)}
+.ev-close{position:absolute;left:0;right:0;top:100%;height:0}
+.ev-close > .ev-div{top:0;width:calc(var(--u)*515)}
+.ev-close > .ev-div > img{transition:filter .3s}
+.ev-close .ev-div{--cg:0}
+.ev-close .ev-div > img{filter:drop-shadow(0 0 calc(var(--u)*(4 + 20*var(--cg,0))) rgba(255,150,40,calc(.15 + .8*var(--cg,0))))}
+
+/* the travelling lotus (behind the rings) */
+.events__lotus{position:absolute;left:50%;top:0;z-index:2;width:calc(var(--u)*150);height:calc(var(--u)*112);margin:calc(var(--u)*-56) 0 0 calc(var(--u)*-75);
+  pointer-events:none;will-change:transform,opacity}
+.events__lotus img{position:relative;width:100%;height:100%;max-width:none;animation:ev-bob 3.2s ease-in-out infinite alternate}
+.events__aura{position:absolute;left:50%;top:50%;width:calc(var(--u)*330);height:calc(var(--u)*330);margin:calc(var(--u)*-165) 0 0 calc(var(--u)*-165);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,96,50,.62),rgba(255,150,50,.30) 50%,rgba(255,170,60,0));animation:ev-aura 2.4s ease-in-out infinite alternate}
+@keyframes ev-bob{from{transform:translateY(calc(var(--u)*-2)) scale(.985)}to{transform:translateY(calc(var(--u)*2)) scale(1.02)}}
+@keyframes ev-aura{from{opacity:.75;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
+
+/* --- one event row (--cy = ring centre, --g = 0..1 glow, driven by js) --- */
+.ev{position:absolute;left:0;width:100%;height:0;top:calc(var(--u)*var(--cy));--g:0}
+.ev > *{position:absolute}
+.ev h3,.ev p{margin:0;font-weight:inherit}
+.ev__halo{z-index:1;left:50%;top:0;width:calc(var(--u)*360);height:calc(var(--u)*360);margin:calc(var(--u)*-180) 0 0 calc(var(--u)*-180);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,196,80,.78),rgba(255,176,60,.32) 55%,rgba(255,176,60,0));
+  opacity:var(--g);transform:scale(calc(.78 + .34*var(--g)))}
+.ev__icon{z-index:4;left:50%;top:0;width:calc(var(--u)*118);height:calc(var(--u)*118);margin:calc(var(--u)*-59) 0 0 calc(var(--u)*-59);border-radius:50%;max-width:none;
+  transform:scale(calc(1 + .06*var(--g)));filter:brightness(calc(1 + .10*var(--g))) saturate(calc(1 + .25*var(--g)))}
+.ev__ring{z-index:3;left:50%;top:0;width:calc(var(--u)*213);height:calc(var(--u)*213);margin:calc(var(--u)*-106.5) 0 0 calc(var(--u)*-106.5);max-width:none}
+.ev__ring--glow{opacity:var(--g)}
+
+.ev__time{left:calc(var(--u)*130);width:calc(var(--u)*230);top:calc(var(--u)*-48);line-height:calc(var(--u)*64);font-size:calc(var(--u)*56);font-weight:700}
+.ev__time .fit,.ev__name,.ev__label{background:linear-gradient(180deg,var(--gold-hi) 0%,#a8761a 55%,var(--gold-lo) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ev__time .ap{font-size:.62em;margin-left:.2em;letter-spacing:.02em}
+.ev__rule{left:calc(var(--u)*147);width:calc(var(--u)*196);top:calc(var(--u)*22);height:calc(var(--u)*2);background:linear-gradient(90deg,rgba(193,154,62,0),var(--line) 22%,var(--line) 78%,rgba(193,154,62,0))}
+.ev__rule::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--u)*11);height:calc(var(--u)*11);margin:calc(var(--u)*-5.5) 0 0 calc(var(--u)*-5.5);transform:rotate(45deg);background:#fbeccd;border:calc(var(--u)*2) solid var(--line)}
+.ev__label{left:calc(var(--u)*130);width:calc(var(--u)*230);top:calc(var(--u)*39);line-height:calc(var(--u)*24);font-size:calc(var(--u)*22);font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-indent:.2em}
+
+.ev__name{left:calc(var(--u)*586);top:calc(var(--u)*-58);line-height:calc(var(--u)*52);font-size:calc(var(--u)*46);font-weight:600 !important;text-align:left}
+.ev__tag{left:calc(var(--u)*588);top:calc(var(--u)*-1);line-height:calc(var(--u)*28);font-size:calc(var(--u)*21);font-style:italic;color:var(--ink);text-align:left}
+.ev__venue{left:calc(var(--u)*586);top:calc(var(--u)*40);line-height:calc(var(--u)*24);font-size:calc(var(--u)*17);font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);text-align:left}
+.ev__map{left:calc(var(--u)*628);top:calc(var(--u)*64);width:calc(var(--u)*132);height:calc(var(--u)*36);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*8);
+  border:calc(var(--u)*2) solid #b8872a;border-radius:calc(var(--u)*11);background:linear-gradient(180deg,#fff7e2,#f8e7c1);color:var(--gold);text-decoration:none;
+  font-size:calc(var(--u)*19);font-weight:600;letter-spacing:.13em;box-shadow:0 calc(var(--u)*2) calc(var(--u)*5) rgba(160,110,20,.22);
+  -webkit-tap-highlight-color:transparent;pointer-events:auto;transition:transform .15s,box-shadow .15s}
+.ev__map:active{transform:scale(.96)}
+.ev__map svg{width:calc(var(--u)*15);height:calc(var(--u)*19);flex:none}
+.ev__map span{margin-right:-.13em}
+.ev__sprig{top:calc(var(--u)*66);width:calc(var(--u)*30);height:calc(var(--u)*32);max-width:none}
+.ev__sprig--l{left:calc(var(--u)*591)}
+.ev__sprig--r{left:calc(var(--u)*767);transform:scaleX(-1)}
+
+/* --- reveal (only when js is running) --- */
+.js .ev__time,.js .ev__rule,.js .ev__label{transition:opacity .8s ease .15s,transform .8s cubic-bezier(.2,.7,.2,1) .15s}
+.js .ev__name,.js .ev__tag,.js .ev__venue,.js .ev__map,.js .ev__sprig{transition:opacity .8s ease .3s,transform .8s cubic-bezier(.2,.7,.2,1) .3s}
+.js .ev__ring,.js .ev__icon{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1.2)}
+.js .ev:not(.is-in) .ev__time,.js .ev:not(.is-in) .ev__rule,.js .ev:not(.is-in) .ev__label{opacity:0;transform:translateX(calc(var(--u)*-28))}
+.js .ev:not(.is-in) .ev__name,.js .ev:not(.is-in) .ev__tag,.js .ev:not(.is-in) .ev__venue,.js .ev:not(.is-in) .ev__map{opacity:0;transform:translateX(calc(var(--u)*28))}
+.js .ev:not(.is-in) .ev__sprig--l{opacity:0}.js .ev:not(.is-in) .ev__sprig--r{opacity:0}
+.js .ev:not(.is-in) .ev__ring{opacity:0;transform:scale(.7)}
+.js .ev:not(.is-in) .ev__icon{opacity:0;transform:scale(.7)}
+.js [data-rv]{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js [data-rv]:not(.is-in){opacity:0}
+.js .ev-script[data-rv]:not(.is-in){transform:translateX(-50%) translateY(calc(var(--u)*18))}
+.js .ev-date[data-rv]:not(.is-in){transform:translateY(calc(var(--u)*14))}
+.js .ev-div[data-rv]:not(.is-in){transform:translate(-50%,-50%) scaleX(.6)}
+
+@media (prefers-reduced-motion: reduce){
+  .events *{transition:none !important;animation:none !important}
+}
