@@ -78,7 +78,7 @@ window.Wedding.config = {
             label: "Tiruppur",
             tagline: "Chandra Mahal, No. 15, Velampalayam",
             venue: "Chandra Mahal, Tiruppur",
-            map: "https://www.google.com/maps/search/?api=1&query=Chandra+Mahal+No+15+Velampalayam+Tiruppur",
+            map: "https://maps.app.goo.gl/mdwSxqvQh1UBJkZ98",
             icon: "mandap"
           }
         ]
@@ -101,7 +101,7 @@ window.Wedding.config = {
     together: "Together with our families"
   },
   music: {
-    src: "assets/audio/music.mp3",
+    src: "assets/audio/sita-kalyanam.mp3",
     volume: 0.72,
     loop: true
   }
