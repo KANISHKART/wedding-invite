@@ -45,14 +45,15 @@
 .invite .soft{color:var(--grey)}
 .invite .firm{color:var(--ink);font-weight:600;margin-bottom:calc(var(--W)*.006)}
 
-/* Names */
-.invite__name,.invite__amp{font-family:var(--font-display)}
-.invite__name{--fs:calc(var(--W)*.052);display:flex;justify-content:center;top:calc(56.8% - var(--fs)*.5);font-size:var(--fs);line-height:1.05;text-transform:uppercase;letter-spacing:.025em;font-weight:600;color:var(--gold)}
-.invite__name > span{display:inline-block;transform-origin:50% 50%;white-space:nowrap;
-  background:linear-gradient(180deg,#c9942a 0%,#9e6a0e 65%,#7c4f06 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
-  filter:drop-shadow(0 1px 0 rgba(255,248,224,.85))}
-.invite__name--bride{top:calc(66.2% - var(--fs)*.5)}
-.invite__amp{--fs:calc(var(--W)*.036);top:calc(61.5% - var(--fs)*.5);font-size:var(--fs);line-height:1;color:var(--blue);font-weight:600}
+/* Names — Bold Carved Cinzel + Rich Temple Gold Centerpiece */
+.invite__name{font-family:"Cinzel",var(--font-display);--fs:calc(var(--W)*.062);display:flex;justify-content:center;top:calc(56.5% - var(--fs)*.5);font-size:var(--fs);line-height:1.05;text-transform:uppercase;letter-spacing:.035em;font-weight:700;color:var(--gold)}
+.invite__name > span{display:inline-block;transform-origin:50% 50%;white-space:nowrap;padding:0 calc(var(--W)*.01);
+  background:linear-gradient(180deg,#d89b24 0%,#9b5d07 52%,#683602 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,252,232,.95)) drop-shadow(0 3px 10px rgba(201,148,42,.35))}
+.invite__name--bride{top:calc(66.4% - var(--fs)*.5)}
+.invite__amp{font-family:"Cinzel",var(--font-display);--fs:calc(var(--W)*.036);top:calc(61.5% - var(--fs)*.5);font-size:var(--fs);line-height:1;color:var(--blue);font-weight:700;display:flex;align-items:center;justify-content:center;gap:calc(var(--W)*.024)}
+.invite__amp::before,.invite__amp::after{content:"";width:calc(var(--W)*.11);height:1px;background:linear-gradient(90deg,transparent,rgba(185,138,44,.75))}
+.invite__amp::after{transform:scaleX(-1)}
 
 /* bride's family lines */
 .invite__bride{--fs:calc(var(--W)*.023);--lh:calc(var(--W)*.033);top:calc(74.5% - var(--lh));padding:0 calc(var(--W)*.165);font-size:var(--fs);line-height:var(--lh)}

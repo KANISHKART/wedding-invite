@@ -35,7 +35,6 @@ window.Wedding.config = {
     days: [
       {
         label: "Day 1",
-        labelImage: "assets/events/script-day1.png",
         date: "Wednesday, 17th February 2027",
         events: [
           {
@@ -52,7 +51,6 @@ window.Wedding.config = {
       },
       {
         label: "Day 2",
-        labelImage: "assets/events/script-day2.png",
         date: "Thursday, 18th February 2027",
         events: [
           {

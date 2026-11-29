@@ -63,12 +63,12 @@
         h += '<div class="ev-head">' +
           '<img class="ev-script ev-script--title" data-rv src="' + esc(cfg.titleImage || 'assets/events/script-schedule.png') + '" alt="' + esc(cfg.title || 'Schedule of Events') + '" decoding="async">' +
           divider('ev-div--title', 95, true) +
-          scriptImg(day.labelImage, 'ev-script--day1', 397, day.label, true) +
-          dateLine(day.date, 483) + '</div>';
+          scriptImg(day.labelImage, 'ev-script--day1', 390, day.label, true) +
+          dateLine(day.date, 488) + '</div>';
       } else {
         h += '<div class="ev-gap">' + divider('ev-div--mid', 66, true) +
-          scriptImg(day.labelImage, 'ev-script--day2', 133, day.label, true) +
-          dateLine(day.date, 213) + '</div>';
+          scriptImg(day.labelImage, 'ev-script--day2', 132, day.label, true) +
+          dateLine(day.date, 230) + '</div>';
       }
       var th = 163 + (n - 1) * 340 + (last ? 183 : 205);
       h += '<div class="ev-track ' + (d === 0 ? 'ev-track--start' : '') + (last ? '' : ' ev-track--mid') + (d > 0 ? ' ev-track--day2' : '') + '" style="--th:' + th + '"><i class="ev-line"></i><i class="ev-line__lit"></i>';

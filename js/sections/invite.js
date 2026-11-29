@@ -18,7 +18,7 @@
     function fitNames() {
       if (!names.length) return;
       var i, w = sec.getBoundingClientRect().width;
-      var maxW = w * 0.56;
+      var maxW = w * 0.62;
       for (i = 0; i < names.length; i++) {
         names[i].style.transform = 'none';
         names[i].style.fontSize = '';

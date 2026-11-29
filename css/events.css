@@ -23,8 +23,8 @@
 
 /* --- body --- */
 .events__body{position:relative;z-index:1}
-.ev-head{position:relative;height:calc(var(--u)*545)}
-.ev-gap{position:relative;height:calc(var(--u)*275)}
+.ev-head{position:relative;height:calc(var(--u)*555)}
+.ev-gap{position:relative;height:calc(var(--u)*285)}
 .ev-tail{height:calc(var(--u)*70)}   /* short: the Venue section follows straight away under the same pinned frame */
 .ev-head > *,.ev-gap > *{position:absolute}
 
@@ -32,7 +32,7 @@
 .ev-script--title{top:calc(var(--u)*197);width:calc(var(--u)*625)}
 .ev-script--day1{width:calc(var(--u)*216)}
 .ev-script--day2{width:calc(var(--u)*229)}
-.ev-scripttext{left:0;right:0;font-family:"Great Vibes",var(--font-serif);font-style:normal;font-size:calc(var(--u)*86);line-height:1;color:#1d5fb0;font-weight:400;margin-top:calc(var(--u)*-10)}
+.ev-scripttext{left:0;right:0;font-family:"Great Vibes",var(--font-serif);font-style:normal;font-size:calc(var(--u)*76);line-height:1.28;color:#14377a;font-weight:400;margin-top:calc(var(--u)*-12);padding:calc(var(--u)*4) 0}
 
 /* ornamental divider: ◆——lotus——◆ */
 .ev-div{position:absolute;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:calc(var(--u)*10);height:calc(var(--u)*70)}
